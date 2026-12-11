@@ -1,6 +1,7 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+export const instant = false;
 
 const properties = [
   {
@@ -13,8 +14,15 @@ const properties = [
     bedrooms: "7",
     bathrooms: "8",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600",
-    description: "Experience refined living in this exceptional luxury residence in Ikoyi, Lagos. Designed with generous living spaces and an elegant architectural style.",
-    features: ["7 Bedrooms", "8 Bathrooms", "Spacious Living Areas", "Premium Location", "Modern Architecture"],
+    description:
+      "Experience refined living in this exceptional luxury residence in Ikoyi, Lagos. Designed with generous living spaces and an elegant architectural style.",
+    features: [
+      "7 Bedrooms",
+      "8 Bathrooms",
+      "Spacious Living Areas",
+      "Premium Location",
+      "Modern Architecture",
+    ],
   },
   {
     id: "modern-family-duplex",
@@ -26,8 +34,15 @@ const properties = [
     bedrooms: "5",
     bathrooms: "6",
     image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600",
-    description: "A modern family home offering comfortable spaces, contemporary design and convenient access to the surrounding neighbourhood.",
-    features: ["5 Bedrooms", "6 Bathrooms", "Family Living Area", "Modern Design", "Prime Location"],
+    description:
+      "A modern family home offering comfortable spaces, contemporary design and convenient access to the surrounding neighbourhood.",
+    features: [
+      "5 Bedrooms",
+      "6 Bathrooms",
+      "Family Living Area",
+      "Modern Design",
+      "Prime Location",
+    ],
   },
   {
     id: "executive-city-apartment",
@@ -39,8 +54,15 @@ const properties = [
     bedrooms: "3",
     bathrooms: "3",
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600",
-    description: "A stylish city apartment offering comfortable accommodation in the heart of Victoria Island.",
-    features: ["3 Bedrooms", "3 Bathrooms", "Modern Interior", "City Location", "For Annual Rent"],
+    description:
+      "A stylish city apartment offering comfortable accommodation in the heart of Victoria Island.",
+    features: [
+      "3 Bedrooms",
+      "3 Bathrooms",
+      "Modern Interior",
+      "City Location",
+      "For Annual Rent",
+    ],
   },
   {
     id: "peaceful-garden-home",
@@ -52,8 +74,14 @@ const properties = [
     bedrooms: "3",
     bathrooms: "3",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600",
-    description: "A welcoming bungalow with comfortable living spaces in the peaceful residential area of Gwarinpa.",
-    features: ["3 Bedrooms", "3 Bathrooms", "Private Living Space", "Residential Location"],
+    description:
+      "A welcoming bungalow with comfortable living spaces in the peaceful residential area of Gwarinpa.",
+    features: [
+      "3 Bedrooms",
+      "3 Bathrooms",
+      "Private Living Space",
+      "Residential Location",
+    ],
   },
   {
     id: "premium-residential-plot",
@@ -65,8 +93,13 @@ const properties = [
     bedrooms: "Not applicable",
     bathrooms: "Not applicable",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600",
-    description: "A residential land opportunity in Epe, Lagos, suitable for buyers exploring future property development.",
-    features: ["Residential Land", "Epe, Lagos", "Development Opportunity"],
+    description:
+      "A residential land opportunity in Epe, Lagos, suitable for buyers exploring future property development.",
+    features: [
+      "Residential Land",
+      "Epe, Lagos",
+      "Development Opportunity",
+    ],
   },
   {
     id: "prime-commercial-space",
@@ -78,8 +111,13 @@ const properties = [
     bedrooms: "Office Space",
     bathrooms: "Multiple Units",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
-    description: "A commercial property opportunity in Abuja's Central Business District, suitable for business and investment purposes.",
-    features: ["Commercial Property", "Central Business District", "Multiple Units"],
+    description:
+      "A commercial property opportunity in Abuja's Central Business District, suitable for business and investment purposes.",
+    features: [
+      "Commercial Property",
+      "Central Business District",
+      "Multiple Units",
+    ],
   },
 ];
 
@@ -89,6 +127,7 @@ export default async function PropertyDetailsPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+
   const property = properties.find((item) => item.id === id);
 
   if (!property) {
@@ -108,7 +147,10 @@ export default async function PropertyDetailsPage({
             </span>
           </Link>
 
-          <Link href="/properties" className="text-sm font-medium hover:text-[#a68b55]">
+          <Link
+            href="/properties"
+            className="text-sm font-medium hover:text-[#a68b55]"
+          >
             ← All Properties
           </Link>
         </div>
@@ -138,6 +180,7 @@ export default async function PropertyDetailsPage({
               <h2 className="font-serif text-2xl text-[#17383a]">
                 Property Description
               </h2>
+
               <p className="mt-4 text-sm leading-8 text-gray-600">
                 {property.description}
               </p>
@@ -150,7 +193,10 @@ export default async function PropertyDetailsPage({
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {property.features.map((feature) => (
-                  <p key={feature} className="border border-gray-100 p-4 text-sm text-gray-600">
+                  <p
+                    key={feature}
+                    className="border border-gray-100 p-4 text-sm text-gray-600"
+                  >
                     ✓ {feature}
                   </p>
                 ))}
@@ -163,7 +209,10 @@ export default async function PropertyDetailsPage({
               {property.status}
             </span>
 
-            <p className="mt-7 text-xs text-gray-500">Property Price</p>
+            <p className="mt-7 text-xs text-gray-500">
+              Property Price
+            </p>
+
             <p className="mt-2 text-2xl font-bold text-[#17383a]">
               {property.price}
             </p>
