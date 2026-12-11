@@ -224,7 +224,7 @@ export default function PropertiesPage() {
                       href={`/properties/${property.id}`}
                       className="mt-5 block w-full bg-[#17383a] px-5 py-4 text-center text-xs font-semibold tracking-wider text-white transition hover:bg-[#a68b55]"
                     >
-                      VIEW PROPERTY
+                      VIEW DETAILS
                     </Link>
                   </div>
                 </div>
