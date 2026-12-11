@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const properties = [
   {
+    id: "royal-residence",
     name: "The Royal Residence",
     location: "Ikoyi, Lagos",
     type: "Luxury Mansion",
@@ -10,10 +11,10 @@ const properties = [
     status: "For Sale",
     beds: "7 Beds",
     baths: "8 Baths",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000",
   },
   {
+    id: "modern-family-duplex",
     name: "Modern Family Duplex",
     location: "Lekki Phase 1, Lagos",
     type: "Luxury Duplex",
@@ -21,10 +22,10 @@ const properties = [
     status: "For Sale",
     beds: "5 Beds",
     baths: "6 Baths",
-    image:
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000",
   },
   {
+    id: "executive-city-apartment",
     name: "Executive City Apartment",
     location: "Victoria Island, Lagos",
     type: "Apartment",
@@ -32,10 +33,10 @@ const properties = [
     status: "For Rent",
     beds: "3 Beds",
     baths: "3 Baths",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000",
   },
   {
+    id: "peaceful-garden-home",
     name: "Peaceful Garden Home",
     location: "Gwarinpa, Abuja",
     type: "Bungalow",
@@ -43,10 +44,10 @@ const properties = [
     status: "For Sale",
     beds: "3 Beds",
     baths: "3 Baths",
-    image:
-      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000",
   },
   {
+    id: "premium-residential-plot",
     name: "Premium Residential Plot",
     location: "Epe, Lagos",
     type: "Land & Plot",
@@ -54,10 +55,10 @@ const properties = [
     status: "For Sale",
     beds: "Residential",
     baths: "Serviced",
-    image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000",
   },
   {
+    id: "prime-commercial-space",
     name: "Prime Commercial Space",
     location: "Central Business District, Abuja",
     type: "Commercial",
@@ -65,8 +66,7 @@ const properties = [
     status: "For Sale",
     beds: "Office Space",
     baths: "Multiple Units",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000",
   },
 ];
 
@@ -269,7 +269,7 @@ export default function Home() {
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {properties.map((property) => (
               <article
-                key={property.name}
+                key={property.id}
                 className="group overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div
@@ -302,10 +302,10 @@ export default function Home() {
                       {property.price}
                     </p>
                     <Link
-                      href="#contact"
+                      href={`/properties/${property.id}`}
                       className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
                     >
-                      ENQUIRE
+                      VIEW DETAILS
                     </Link>
                   </div>
                 </div>
@@ -316,7 +316,10 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center lg:px-8">
+      <section
+        id="about"
+        className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center lg:px-8"
+      >
         <div
           className="min-h-[420px] bg-cover bg-center"
           style={{
