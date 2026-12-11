@@ -132,6 +132,7 @@ export default function Home() {
             <Link href="#properties" className="hover:text-[#a68b55]">Properties</Link>
             <Link href="#services" className="hover:text-[#a68b55]">Services</Link>
             <Link href="#about" className="hover:text-[#a68b55]">About Us</Link>
+            <Link href="#insights" className="hover:text-[#a68b55]">Insights</Link>
             <Link href="#contact" className="hover:text-[#a68b55]">Contact</Link>
           </nav>
 
@@ -388,6 +389,64 @@ export default function Home() {
         </div>
       </section>
 
+      {/* INSIGHTS & ARTICLES */}
+      <section id="insights" className="bg-white px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 text-center">
+            <p className="text-xs font-semibold tracking-[0.3em] text-[#a68b55]">
+              KNOWLEDGE & GUIDANCE
+            </p>
+            <h2 className="mt-4 font-serif text-3xl text-[#17383a] sm:text-4xl">
+              Insights & Articles
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-500">
+              Discover useful information to help you make informed property decisions.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            <article className="border border-gray-200 p-7 transition hover:shadow-lg">
+              <p className="text-xs font-semibold tracking-widest text-[#a68b55]">
+                BUYING PROPERTY
+              </p>
+              <h3 className="mt-4 text-xl font-semibold text-[#17383a]">
+                5 Things to Check Before Buying Land in Nigeria
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-gray-500">
+                Check land ownership, title documents, survey plans, location
+                and planning approvals before making a purchase.
+              </p>
+            </article>
+
+            <article className="border border-gray-200 p-7 transition hover:shadow-lg">
+              <p className="text-xs font-semibold tracking-widest text-[#a68b55]">
+                REAL ESTATE INVESTMENT
+              </p>
+              <h3 className="mt-4 text-xl font-semibold text-[#17383a]">
+                Understanding Property Investment
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-gray-500">
+                Learn about rental income, property location, maintenance
+                costs and factors that influence long-term property value.
+              </p>
+            </article>
+
+            <article className="border border-gray-200 p-7 transition hover:shadow-lg">
+              <p className="text-xs font-semibold tracking-widest text-[#a68b55]">
+                RENTING & LEASING
+              </p>
+              <h3 className="mt-4 text-xl font-semibold text-[#17383a]">
+                What to Know Before Renting a Home
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-gray-500">
+                Understand your tenancy agreement, payment terms, property
+                condition and responsibilities before signing.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* CONTACT */}
       <section id="contact" className="bg-[#f7f6f2] px-6 py-24">
         <div className="mx-auto max-w-4xl text-center">
@@ -402,7 +461,7 @@ export default function Home() {
             and let us help you explore your options.
           </p>
           <a
-            href="mailto:info@everstead.com"
+            href="mailto:sirquadri01@gmail.com"
             className="mt-9 inline-block bg-[#17383a] px-9 py-4 text-sm font-semibold text-white transition hover:bg-[#b39a68]"
           >
             CONTACT EVERSTEAD →
@@ -432,6 +491,7 @@ export default function Home() {
               <Link href="#properties">Properties</Link>
               <Link href="#about">About Us</Link>
               <Link href="#services">Our Services</Link>
+              <Link href="#insights">Insights & Articles</Link>
             </div>
           </div>
 
@@ -448,7 +508,7 @@ export default function Home() {
           <div>
             <h3 className="font-semibold">Contact</h3>
             <div className="mt-5 flex flex-col gap-3 text-sm text-gray-300">
-              <a href="mailto:info@everstead.com">info@everstead.com</a>
+              <a href="mailto:sirquadri01@gmail.com">sirquadri01@gmail.com</a>
               <span>Nigeria</span>
               <Link href="#contact">Send an Enquiry</Link>
             </div>
