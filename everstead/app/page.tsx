@@ -1,0 +1,461 @@
+
+import Link from "next/link";
+
+const properties = [
+  {
+    name: "The Royal Residence",
+    location: "Ikoyi, Lagos",
+    type: "Luxury Mansion",
+    price: "₦450,000,000",
+    status: "For Sale",
+    beds: "7 Beds",
+    baths: "8 Baths",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000",
+  },
+  {
+    name: "Modern Family Duplex",
+    location: "Lekki Phase 1, Lagos",
+    type: "Luxury Duplex",
+    price: "₦185,000,000",
+    status: "For Sale",
+    beds: "5 Beds",
+    baths: "6 Baths",
+    image:
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000",
+  },
+  {
+    name: "Executive City Apartment",
+    location: "Victoria Island, Lagos",
+    type: "Apartment",
+    price: "₦8,000,000 / year",
+    status: "For Rent",
+    beds: "3 Beds",
+    baths: "3 Baths",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000",
+  },
+  {
+    name: "Peaceful Garden Home",
+    location: "Gwarinpa, Abuja",
+    type: "Bungalow",
+    price: "₦95,000,000",
+    status: "For Sale",
+    beds: "3 Beds",
+    baths: "3 Baths",
+    image:
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000",
+  },
+  {
+    name: "Premium Residential Plot",
+    location: "Epe, Lagos",
+    type: "Land & Plot",
+    price: "₦25,000,000",
+    status: "For Sale",
+    beds: "Residential",
+    baths: "Serviced",
+    image:
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000",
+  },
+  {
+    name: "Prime Commercial Space",
+    location: "Central Business District, Abuja",
+    type: "Commercial",
+    price: "₦180,000,000",
+    status: "For Sale",
+    beds: "Office Space",
+    baths: "Multiple Units",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000",
+  },
+];
+
+const categories = [
+  { name: "Residential", description: "Homes designed for comfortable living", icon: "⌂" },
+  { name: "Commercial", description: "Spaces for businesses and enterprises", icon: "▤" },
+  { name: "Land & Plots", description: "Opportunities to own valuable land", icon: "▧" },
+  { name: "Apartments", description: "Modern apartments in prime locations", icon: "▥" },
+  { name: "Rental Properties", description: "Quality properties available for rent", icon: "⌂" },
+  { name: "Lease Properties", description: "Flexible residential and commercial leases", icon: "▣" },
+];
+
+const services = [
+  {
+    number: "01",
+    title: "Property Sales",
+    description: "Discover quality residential and commercial properties in desirable locations.",
+  },
+  {
+    number: "02",
+    title: "Property Rentals & Leasing",
+    description: "Find suitable rental and lease opportunities for your personal or business needs.",
+  },
+  {
+    number: "03",
+    title: "Property Management",
+    description: "Professional support for property owners, tenants and investors.",
+  },
+  {
+    number: "04",
+    title: "Land & Plot Sales",
+    description: "Explore residential, commercial and investment land opportunities.",
+  },
+  {
+    number: "05",
+    title: "Real Estate Investment",
+    description: "Explore property opportunities with long-term investment potential.",
+  },
+  {
+    number: "06",
+    title: "Property Consultancy",
+    description: "Get informed guidance to help make confident property decisions.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-white text-[#172c32]">
+      {/* HEADER */}
+      <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
+          <Link href="/" className="flex flex-col">
+            <span className="text-2xl font-bold tracking-[0.16em] text-[#17383a]">
+              EVERSTEAD
+            </span>
+            <span className="text-[9px] tracking-[0.32em] text-[#a68b55]">
+              PROPERTY & REAL ESTATE
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+            <Link href="/" className="text-[#a68b55]">Home</Link>
+            <Link href="#properties" className="hover:text-[#a68b55]">Properties</Link>
+            <Link href="#services" className="hover:text-[#a68b55]">Services</Link>
+            <Link href="#about" className="hover:text-[#a68b55]">About Us</Link>
+            <Link href="#contact" className="hover:text-[#a68b55]">Contact</Link>
+          </nav>
+
+          <Link
+            href="#properties"
+            className="hidden bg-[#17383a] px-6 py-3 text-xs font-semibold tracking-wide text-white transition hover:bg-[#a68b55] sm:block"
+          >
+            EXPLORE PROPERTIES
+          </Link>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section
+        className="relative flex min-h-[610px] items-center bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(12,29,32,0.88), rgba(12,29,32,0.38)), url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=2000')",
+        }}
+      >
+        <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="mb-6 text-xs font-semibold tracking-[0.35em] text-[#d5bd8c]">
+              YOUR PROPERTY. YOUR FUTURE.
+            </p>
+
+            <h1 className="text-4xl font-semibold leading-tight text-white sm:text-6xl lg:text-7xl">
+              Find a Place
+              <br />
+              to Call <span className="text-[#d5bd8c]">Your Own.</span>
+            </h1>
+
+            <p className="mt-7 max-w-xl text-base leading-8 text-gray-200">
+              Discover exceptional properties, explore investment
+              opportunities and experience a better approach to real estate
+              with EVERSTEAD.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                href="#properties"
+                className="bg-[#b39a68] px-8 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-[#17383a]"
+              >
+                EXPLORE PROPERTIES →
+              </Link>
+              <Link
+                href="#contact"
+                className="border border-white px-8 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-[#17383a]"
+              >
+                CONTACT US
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section className="bg-[#f7f6f2] px-6 py-12">
+        <div className="mx-auto grid max-w-7xl gap-8 text-center sm:grid-cols-3">
+          <div>
+            <p className="text-2xl font-semibold text-[#17383a]">Sales</p>
+            <p className="mt-2 text-sm text-gray-500">Find your next property</p>
+          </div>
+          <div className="border-gray-200 sm:border-x">
+            <p className="text-2xl font-semibold text-[#17383a]">Rent & Lease</p>
+            <p className="mt-2 text-sm text-gray-500">Spaces that suit your needs</p>
+          </div>
+          <div>
+            <p className="text-2xl font-semibold text-[#17383a]">Investment</p>
+            <p className="mt-2 text-sm text-gray-500">Explore property opportunities</p>
+          </div>
+        </div>
+      </section>
+
+      {/* PROPERTY CATEGORIES */}
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mb-12 text-center">
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#a68b55]">
+            EXPLORE OUR COLLECTION
+          </p>
+          <h2 className="mt-4 text-3xl font-semibold text-[#17383a] sm:text-4xl">
+            Find Your Property Type
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-500">
+            From beautiful homes to commercial spaces and investment land,
+            discover opportunities across different property categories.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category) => (
+            <Link
+              key={category.name}
+              href="#properties"
+              className="group border border-gray-200 bg-white p-8 transition hover:border-[#b39a68] hover:shadow-lg"
+            >
+              <span className="text-3xl text-[#b39a68]">{category.icon}</span>
+              <h3 className="mt-5 text-lg font-semibold text-[#17383a]">
+                {category.name}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-gray-500">
+                {category.description}
+              </p>
+              <p className="mt-5 text-xs font-semibold tracking-wider text-[#a68b55]">
+                EXPLORE CATEGORY →
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED PROPERTIES */}
+      <section id="properties" className="bg-[#f7f6f2] px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.3em] text-[#a68b55]">
+                SELECTED OPPORTUNITIES
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold text-[#17383a] sm:text-4xl">
+                Featured Properties
+              </h2>
+              <p className="mt-3 text-sm text-gray-500">
+                Explore some of our selected property opportunities.
+              </p>
+            </div>
+            <Link
+              href="#contact"
+              className="border-b border-[#a68b55] pb-2 text-sm font-semibold text-[#17383a]"
+            >
+              MAKE AN ENQUIRY →
+            </Link>
+          </div>
+
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {properties.map((property) => (
+              <article
+                key={property.name}
+                className="group overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div
+                  className="relative h-64 bg-cover bg-center"
+                  style={{ backgroundImage: `url('${property.image}')` }}
+                >
+                  <span className="absolute left-4 top-4 bg-[#17383a] px-4 py-2 text-xs font-semibold text-white">
+                    {property.status}
+                  </span>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs font-medium uppercase tracking-wider text-[#a68b55]">
+                    {property.type}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-[#17383a]">
+                    {property.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-500">
+                    {property.location}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-4 border-y border-gray-100 py-4 text-xs text-gray-500">
+                    <span>{property.beds}</span>
+                    <span>{property.baths}</span>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-lg font-bold text-[#17383a]">
+                      {property.price}
+                    </p>
+                    <Link
+                      href="#contact"
+                      className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
+                    >
+                      ENQUIRE
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div
+          className="min-h-[420px] bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200')",
+          }}
+        />
+
+        <div>
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#a68b55]">
+            ABOUT EVERSTEAD
+          </p>
+          <h2 className="mt-5 text-3xl font-semibold leading-tight text-[#17383a] sm:text-4xl">
+            Building Confidence Through Better Property Solutions.
+          </h2>
+          <p className="mt-6 text-sm leading-8 text-gray-500">
+            EVERSTEAD is a real estate and property solutions brand committed
+            to connecting people with property opportunities. We bring
+            together property sales, rentals, leasing, management, development
+            and investment services under one professional platform.
+          </p>
+          <p className="mt-4 text-sm leading-8 text-gray-500">
+            Our goal is to make property discovery and real estate decisions
+            more accessible, informed and convenient.
+          </p>
+          <Link
+            href="#contact"
+            className="mt-8 inline-block bg-[#17383a] px-8 py-4 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
+          >
+            GET TO KNOW US →
+          </Link>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="bg-[#17383a] px-6 py-24 text-white lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <p className="text-xs font-semibold tracking-[0.3em] text-[#d5bd8c]">
+              WHAT WE OFFER
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
+              Our Professional Services
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-300">
+              Comprehensive real estate services to support your property
+              journey.
+            </p>
+          </div>
+
+          <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <div key={service.number} className="border-t border-white/20 pt-6">
+                <p className="text-sm font-semibold text-[#d5bd8c]">
+                  {service.number}
+                </p>
+                <h3 className="mt-4 text-xl font-semibold">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-gray-300">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="bg-[#f7f6f2] px-6 py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#a68b55]">
+            LET'S GET STARTED
+          </p>
+          <h2 className="mt-5 text-3xl font-semibold text-[#17383a] sm:text-5xl">
+            Your Next Property Journey Starts Here.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-500">
+            Looking to buy, rent, lease or invest? Connect with EVERSTEAD
+            and let us help you explore your options.
+          </p>
+          <a
+            href="mailto:info@everstead.com"
+            className="mt-9 inline-block bg-[#17383a] px-9 py-4 text-sm font-semibold text-white transition hover:bg-[#b39a68]"
+          >
+            CONTACT EVERSTEAD →
+          </a>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#10292c] px-6 py-12 text-white lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-[0.16em]">
+              EVERSTEAD
+            </h2>
+            <p className="mt-2 text-[9px] tracking-[0.3em] text-[#d5bd8c]">
+              PROPERTY & REAL ESTATE
+            </p>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-gray-300">
+              Property solutions built around your aspirations and future.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-semibold">Quick Links</h3>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-gray-300">
+              <Link href="/">Home</Link>
+              <Link href="#properties">Properties</Link>
+              <Link href="#about">About Us</Link>
+              <Link href="#services">Our Services</Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-semibold">Property Services</h3>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-gray-300">
+              <span>Property Sales</span>
+              <span>Rentals & Leasing</span>
+              <span>Property Management</span>
+              <span>Real Estate Investment</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-semibold">Contact</h3>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-gray-300">
+              <a href="mailto:info@everstead.com">info@everstead.com</a>
+              <span>Nigeria</span>
+              <Link href="#contact">Send an Enquiry</Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-12 max-w-7xl border-t border-white/15 pt-7 text-center text-xs text-gray-400">
+          © 2026 EVERSTEAD. All Rights Reserved.
+        </div>
+      </footer>
+    </main>
+  );
+}
