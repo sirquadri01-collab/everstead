@@ -1,7 +1,15 @@
 
+"use client";
+
 import Link from "next/link";
+import { useEffect } from "react";
 
 export default function PaymentSuccessPage() {
+  useEffect(() => {
+    localStorage.removeItem("everstead-cart");
+    window.dispatchEvent(new Event("cartUpdated"));
+  }, []);
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f7f6f2] px-5 py-16">
       <div className="w-full max-w-xl rounded-lg bg-white p-10 text-center shadow-sm">
