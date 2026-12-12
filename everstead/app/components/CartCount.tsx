@@ -22,9 +22,11 @@ export default function CartCount() {
     updateCount();
 
     window.addEventListener("storage", updateCount);
+    window.addEventListener("cartUpdated", updateCount);
 
     return () => {
       window.removeEventListener("storage", updateCount);
+      window.removeEventListener("cartUpdated", updateCount);
     };
   }, []);
 
