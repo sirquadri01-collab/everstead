@@ -1,3 +1,4 @@
+import CartCount from "./components/CartCount";
 import Link from "next/link";
 import AddToCartButton from "./components/AddToCartButton";
 
@@ -130,9 +131,7 @@ export default function Home() {
           <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
             <Link href="/" className="text-[#a68b55]">Home</Link>
             <Link href="#properties" className="hover:text-[#a68b55]">Properties</Link>
-            <Link href="/cart" className="hover:text-[#a68b55]">
-  Cart 🛒
-</Link>
+            <CartCount />
             <Link href="#services" className="hover:text-[#a68b55]">Services</Link>
             <Link href="#about" className="hover:text-[#a68b55]">About Us</Link>
             <Link href="#insights" className="hover:text-[#a68b55]">Insights</Link>
