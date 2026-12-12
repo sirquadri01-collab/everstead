@@ -22,6 +22,7 @@ export default function AddToCartButton({ property }: Props) {
 
     try {
       cart = savedCart ? JSON.parse(savedCart) : [];
+      if (!Array.isArray(cart)) cart = [];
     } catch {
       cart = [];
     }
@@ -32,7 +33,13 @@ export default function AddToCartButton({ property }: Props) {
 
     if (!alreadyAdded) {
       const updatedCart = [...cart, property];
-      localStorage.setItem("everstead-cart", JSON.stringify(updatedCart));
+
+      localStorage.setItem(
+        "everstead-cart",
+        JSON.stringify(updatedCart)
+      );
+
+      window.dispatchEvent(new Event("cartUpdated"));
     }
 
     setAdded(true);
