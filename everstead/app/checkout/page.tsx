@@ -10,15 +10,21 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState("");
 
   function confirmOrder(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  event.preventDefault();
 
-    localStorage.setItem(
-      "everstead-checkout",
-      JSON.stringify({ fullName, email, phone })
-    );
+  localStorage.setItem(
+    "everstead-checkout",
+    JSON.stringify({ fullName, email, phone })
+  );
 
-    window.location.href = "/payment-success";
-  }
+  // Clear the cart after successful enquiry submission
+  localStorage.removeItem("everstead-cart");
+
+  // Update the cart counter
+  window.dispatchEvent(new Event("cartUpdated"));
+
+  window.location.href = "/payment-success";
+}
 
   return (
     <main className="min-h-screen bg-[#f7f6f2] px-5 py-16">
