@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AddToCartButton from "./components/AddToCartButton";
 
 const properties = [
   {
@@ -300,17 +301,32 @@ export default function Home() {
                     <span>{property.baths}</span>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-lg font-bold text-[#17383a]">
-                      {property.price}
-                    </p>
-                    <Link
-                      href={`/properties/${property.id}`}
-                      className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
-                    >
-                      VIEW DETAILS
-                    </Link>
-                  </div>
+                 
+<div className="mt-5 flex flex-col gap-4">
+  <p className="text-lg font-bold text-[#17383a]">
+    {property.price}
+  </p>
+
+  <div className="flex flex-wrap gap-3">
+    <Link
+      href={`/properties/${property.id}`}
+      className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
+    >
+      VIEW DETAILS
+    </Link>
+
+    <AddToCartButton
+      property={{
+        id: property.id,
+        name: property.name,
+        location: property.location,
+        type: property.type,
+        price: property.price,
+      }}
+    />
+  </div>
+</div>
+
                 </div>
               </article>
             ))}
