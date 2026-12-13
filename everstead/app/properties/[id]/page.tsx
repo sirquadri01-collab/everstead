@@ -1,9 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
-const properties = [
+type PropertyDetails = {
+  id: string;
+  name: string;
+  location: string;
+  type: string;
+  price: string;
+  status: string;
+  bedrooms: string;
+  bathrooms: string;
+  image: string;
+  images: string[];
+  videoUrl?: string | null;
+  description: string;
+  features: string[];
+};
+
+const featuredProperties: PropertyDetails[] = [
   {
     id: "royal-residence",
     name: "The Royal Residence",
@@ -14,6 +31,7 @@ const properties = [
     bedrooms: "7",
     bathrooms: "8",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600",
+    images: [],
     description:
       "Experience refined living in this exceptional luxury residence in Ikoyi, Lagos. Designed with generous living spaces and an elegant architectural style.",
     features: [
@@ -34,6 +52,7 @@ const properties = [
     bedrooms: "5",
     bathrooms: "6",
     image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600",
+    images: [],
     description:
       "A modern family home offering comfortable spaces, contemporary design and convenient access to the surrounding neighbourhood.",
     features: [
@@ -54,6 +73,7 @@ const properties = [
     bedrooms: "3",
     bathrooms: "3",
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600",
+    images: [],
     description:
       "A stylish city apartment offering comfortable accommodation in the heart of Victoria Island.",
     features: [
@@ -74,6 +94,7 @@ const properties = [
     bedrooms: "3",
     bathrooms: "3",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600",
+    images: [],
     description:
       "A welcoming bungalow with comfortable living spaces in the peaceful residential area of Gwarinpa.",
     features: [
@@ -93,6 +114,7 @@ const properties = [
     bedrooms: "Not applicable",
     bathrooms: "Not applicable",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600",
+    images: [],
     description:
       "A residential land opportunity in Epe, Lagos, suitable for buyers exploring future property development.",
     features: [
@@ -111,6 +133,7 @@ const properties = [
     bedrooms: "Office Space",
     bathrooms: "Multiple Units",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
+    images: [],
     description:
       "A commercial property opportunity in Abuja's Central Business District, suitable for business and investment purposes.",
     features: [
@@ -121,6 +144,23 @@ const properties = [
   },
 ];
 
+function formatPrice(price: number, period?: string | null) {
+  const formatted = `₦${new Intl.NumberFormat("en-NG").format(price)}`;
+
+  if (!period || period.toLowerCase() === "none") {
+    return formatted;
+  }
+
+  const suffix =
+    period.toLowerCase() === "yearly"
+      ? " / year"
+      : period.toLowerCase() === "monthly"
+        ? " / month"
+        : ` / ${period.toLowerCase()}`;
+
+  return `${formatted}${suffix}`;
+}
+
 export default async function PropertyDetailsPage({
   params,
 }: {
@@ -128,11 +168,54 @@ export default async function PropertyDetailsPage({
 }) {
   const { id } = await params;
 
-  const property = properties.find((item) => item.id === id);
+  let property = featuredProperties.find((item) => item.id === id);
 
+  // New properties created in the admin dashboard use Supabase UUIDs.
+  // If the ID is not one of the original featured properties, look it up in Supabase.
   if (!property) {
-    notFound();
+    const { data, error } = await supabase
+      .from("properties")
+      .select(
+        "id, name, location, property_type, description, price, price_period, status, bedrooms, bathrooms, features, image_urls, video_url"
+      )
+      .eq("id", id)
+      .maybeSingle();
+
+    if (error || !data) {
+      notFound();
+    }
+
+    const images = Array.isArray(data.image_urls) ? data.image_urls : [];
+    const firstImage =
+      images[0] ||
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600";
+
+    property = {
+      id: data.id,
+      name: data.name,
+      location: data.location,
+      type: data.property_type,
+      price: formatPrice(Number(data.price), data.price_period),
+      status: data.status || "Available",
+      bedrooms:
+        data.bedrooms && data.bedrooms > 0
+          ? String(data.bedrooms)
+          : "Not specified",
+      bathrooms:
+        data.bathrooms && data.bathrooms > 0
+          ? String(data.bathrooms)
+          : "Not specified",
+      image: firstImage,
+      images,
+      videoUrl: data.video_url,
+      description:
+        data.description || "Contact EVERSTEAD for more information about this property.",
+      features: Array.isArray(data.features) ? data.features : [],
+    };
   }
+
+  const galleryImages =
+    property.images.length > 0 ? property.images : [property.image];
 
   return (
     <main className="min-h-screen bg-white text-[#172c32]">
@@ -159,8 +242,36 @@ export default async function PropertyDetailsPage({
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div
           className="h-[300px] bg-cover bg-center sm:h-[480px]"
-          style={{ backgroundImage: `url('${property.image}')` }}
+          style={{ backgroundImage: `url('${galleryImages[0]}')` }}
         />
+
+        {galleryImages.length > 1 && (
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {galleryImages.slice(1).map((image, index) => (
+              <div
+                key={`${image}-${index}`}
+                className="h-40 bg-cover bg-center sm:h-52"
+                style={{ backgroundImage: `url('${image}')` }}
+              />
+            ))}
+          </div>
+        )}
+
+        {property.videoUrl && (
+          <div className="mt-6">
+            <h2 className="mb-3 font-serif text-2xl text-[#17383a]">
+              Property Video
+            </h2>
+            <video
+              className="w-full max-h-[600px] bg-black"
+              controls
+              preload="metadata"
+              src={property.videoUrl}
+            >
+              Your browser does not support video playback.
+            </video>
+          </div>
+        )}
 
         <div className="mt-10 grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -186,22 +297,24 @@ export default async function PropertyDetailsPage({
               </p>
             </div>
 
-            <div className="mt-8">
-              <h2 className="font-serif text-2xl text-[#17383a]">
-                Property Features
-              </h2>
+            {property.features.length > 0 && (
+              <div className="mt-8">
+                <h2 className="font-serif text-2xl text-[#17383a]">
+                  Property Features
+                </h2>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {property.features.map((feature) => (
-                  <p
-                    key={feature}
-                    className="border border-gray-100 p-4 text-sm text-gray-600"
-                  >
-                    ✓ {feature}
-                  </p>
-                ))}
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {property.features.map((feature) => (
+                    <p
+                      key={feature}
+                      className="border border-gray-100 p-4 text-sm text-gray-600"
+                    >
+                      ✓ {feature}
+                    </p>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <aside className="h-fit border border-gray-200 p-7 shadow-sm">
@@ -209,9 +322,7 @@ export default async function PropertyDetailsPage({
               {property.status}
             </span>
 
-            <p className="mt-7 text-xs text-gray-500">
-              Property Price
-            </p>
+            <p className="mt-7 text-xs text-gray-500">Property Price</p>
 
             <p className="mt-2 text-2xl font-bold text-[#17383a]">
               {property.price}
@@ -243,3 +354,4 @@ export default async function PropertyDetailsPage({
     </main>
   );
 }
+
