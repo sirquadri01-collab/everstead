@@ -1,8 +1,12 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import CartCount from "./components/CartCount";
 import Link from "next/link";
 import AddToCartButton from "./components/AddToCartButton";
+import { supabase } from "@/lib/supabase";
 
-const properties = [
+const featuredProperties = [
   {
     id: "royal-residence",
     name: "The Royal Residence",
@@ -113,7 +117,54 @@ const services = [
   },
 ];
 
+type DatabaseProperty = {
+  id: string;
+  name: string;
+  location: string;
+  property_type: string;
+  price: number;
+  price_period: string | null;
+  status: string;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  image_urls: string[] | null;
+};
+
 export default function Home() {
+  const [databaseProperties, setDatabaseProperties] = useState<DatabaseProperty[]>([]);
+
+  useEffect(() => {
+    async function loadDatabaseProperties() {
+      const { data, error } = await supabase
+        .from("properties")
+        .select("id, name, location, property_type, price, price_period, status, bedrooms, bathrooms, image_urls")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Could not load EVERSTEAD properties:", error.message);
+        return;
+      }
+
+      setDatabaseProperties((data || []) as DatabaseProperty[]);
+    }
+
+    loadDatabaseProperties();
+  }, []);
+
+  const liveProperties = databaseProperties.map((property) => ({
+    id: property.id,
+    name: property.name,
+    location: property.location,
+    type: property.property_type,
+    price: `₦${Number(property.price).toLocaleString("en-NG")}${property.price_period === "Yearly" ? " / year" : property.price_period === "Monthly" ? " / month" : ""}`,
+    status: property.status,
+    beds: property.bedrooms ? `${property.bedrooms} Beds` : property.property_type,
+    baths: property.bathrooms ? `${property.bathrooms} Baths` : "Details available",
+    image: property.image_urls?.[0] || "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000",
+  }));
+
+  const properties = [...liveProperties, ...featuredProperties];
+
   return (
     <main className="min-h-screen bg-white text-[#172c32]">
       {/* HEADER */}
@@ -539,3 +590,4 @@ export default function Home() {
     </main>
   );
 }
+
