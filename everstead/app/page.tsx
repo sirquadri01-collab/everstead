@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -198,6 +199,43 @@ export default function Home() {
         </div>
       </header>
 
+      {/* PREMIUM EVERSTEAD SCROLLING BANNER */}
+      <div
+        className="everstead-marquee border-b border-[#a68b55]/30 bg-[#17383a] py-4"
+        aria-label="EVERSTEAD property services"
+      >
+        <div className="everstead-marquee-track">
+          <div className="everstead-marquee-item everstead-editorial text-lg font-medium tracking-[0.12em] text-[#f5f0e6] sm:text-xl">
+            <span>RESIDENTIAL & COMMERCIAL PROPERTY</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>PROPERTY ACQUISITION</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>ASSET MANAGEMENT</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>REAL ESTATE DEVELOPMENT</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>INVESTMENT ADVISORY</span>
+            <span className="text-[#d5bd8c]">✦</span>
+          </div>
+
+          <div
+            className="everstead-marquee-item everstead-editorial text-lg font-medium tracking-[0.12em] text-[#f5f0e6] sm:text-xl"
+            aria-hidden="true"
+          >
+            <span>RESIDENTIAL & COMMERCIAL PROPERTY</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>PROPERTY ACQUISITION</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>ASSET MANAGEMENT</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>REAL ESTATE DEVELOPMENT</span>
+            <span className="text-[#d5bd8c]">✦</span>
+            <span>INVESTMENT ADVISORY</span>
+            <span className="text-[#d5bd8c]">✦</span>
+          </div>
+        </div>
+      </div>
+
       {/* HERO */}
       <section
         className="relative flex min-h-[610px] items-center bg-cover bg-center"
@@ -351,32 +389,30 @@ export default function Home() {
                     <span>{property.baths}</span>
                   </div>
 
-                 
-<div className="mt-5 flex flex-col gap-4">
-  <p className="text-lg font-bold text-[#17383a]">
-    {property.price}
-  </p>
+                  <div className="mt-5 flex flex-col gap-4">
+                    <p className="text-lg font-bold text-[#17383a]">
+                      {property.price}
+                    </p>
 
-  <div className="flex flex-wrap gap-3">
-    <Link
-      href={`/properties/${property.id}`}
-      className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
-    >
-      VIEW DETAILS
-    </Link>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href={`/properties/${property.id}`}
+                        className="bg-[#17383a] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#b39a68]"
+                      >
+                        VIEW DETAILS
+                      </Link>
 
-    <AddToCartButton
-      property={{
-        id: property.id,
-        name: property.name,
-        location: property.location,
-        type: property.type,
-        price: property.price,
-      }}
-    />
-  </div>
-</div>
-
+                      <AddToCartButton
+                        property={{
+                          id: property.id,
+                          name: property.name,
+                          location: property.location,
+                          type: property.type,
+                          price: property.price,
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </article>
             ))}
@@ -590,4 +626,3 @@ export default function Home() {
     </main>
   );
 }
-
