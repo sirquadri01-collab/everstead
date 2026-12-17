@@ -6,7 +6,7 @@ import CartCount from "./components/CartCount";
 import Link from "next/link";
 import AddToCartButton from "./components/AddToCartButton";
 import { supabase } from "@/lib/supabase";
-
+import SmartGreeting from "./components/SmartGreeting";
 const featuredProperties = [
   {
     id: "royal-residence",
@@ -198,7 +198,7 @@ export default function Home() {
           </Link>
         </div>
       </header>
-
+      <SmartGreeting />
       {/* PREMIUM EVERSTEAD SCROLLING BANNER */}
       <div
         className="everstead-marquee border-b border-[#a68b55]/30 bg-[#17383a] py-4"
