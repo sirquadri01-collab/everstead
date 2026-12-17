@@ -1,6 +1,9 @@
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+
+export const instant = false;
 
 type PropertyDetails = {
   id: string;
@@ -207,7 +210,8 @@ export default async function PropertyDetailsPage({
       images,
       videoUrl: data.video_url,
       description:
-        data.description || "Contact EVERSTEAD for more information about this property.",
+        data.description ||
+        "Contact EVERSTEAD for more information about this property.",
       features: Array.isArray(data.features) ? data.features : [],
     };
   }
@@ -352,4 +356,3 @@ export default async function PropertyDetailsPage({
     </main>
   );
 }
-
